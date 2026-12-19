@@ -1,0 +1,21 @@
+name: Publish Observatory v0.1.0
+on:
+  push:
+    branches: [release/publish-v0.1.0]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish reviewed release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0 --repo Ramesh-Murala/LLM-Observatory --target 6b7b3dd8a9e1734d50b2b4af7f60da5ab9f96f5e --title "LLM Observatory v0.1.0" --notes-file - <<'NOTES'
+          Compare saved evaluation reports in CI without rerunning models or configuring API keys. Blocks critical pass-to-fail regressions, missing cases, and invalid reports. Includes the Python CLI, a Promptfoo JSON adapter, a GitHub summary, and an HTML drill-down with raw prompts and responses omitted.
+
+          [Install and integration guide](https://github.com/Ramesh-Murala/LLM-Observatory/blob/6b7b3dd8a9e1734d50b2b4af7f60da5ab9f96f5e/docs/release-gate.md)
+
+          Pin the Action to `6b7b3dd8a9e1734d50b2b4af7f60da5ab9f96f5e`. The external caller tests verified [passing CI](https://github.com/Ramesh-Murala/Structured-Output-Agent/actions/runs/50519630255) and [broken-citation CI](https://github.com/Ramesh-Murala/Structured-Output-Agent/actions/runs/50519630191), which correctly failed despite equal 50% averages. These are synthetic integration tests.
+          NOTES
