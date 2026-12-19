@@ -234,3 +234,9 @@ scoring would need its own calibration dataset before it could be trusted as a r
 - **Evidence with provenance:** dataset hashes, model names, source labels, and policy thresholds travel with the report.
 
 MIT licensed. Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Compare saved eval reports in CI
+
+Use the [saved-report release gate](docs/release-gate.md) to compare existing JSON reports,
+block critical case regressions, and publish a GitHub job summary and HTML drill-down.
+It includes a Promptfoo adapter and passing and failing examples that need no API key.
