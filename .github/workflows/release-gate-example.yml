@@ -1,0 +1,37 @@
+name: Saved eval release gate
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      show_failed_job:
+        description: Let the failing fixture turn the workflow red
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [passing, failing]
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        uses: ./
+        continue-on-error: ${{ matrix.fixture == 'failing' && !inputs.show_failed_job }}
+        with:
+          baseline: examples/release-gate/baseline.json
+          candidate: examples/release-gate/${{ matrix.fixture }}.json
+          artifact-name: demo-${{ matrix.fixture }}
+      - name: Verify gate behavior
+        env:
+          FIXTURE: ${{ matrix.fixture }}
+          OUTCOME: ${{ steps.gate.outcome }}
+          CODE: ${{ steps.gate.outputs.exit-code }}
+        run: |
+          case "$FIXTURE" in
+            passing) test "$OUTCOME:$CODE" = success:0 ;;
+            failing) test "$OUTCOME:$CODE" = failure:1 ;;
+          esac

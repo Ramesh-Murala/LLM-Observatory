@@ -1,0 +1,44 @@
+name: LLM Observatory release gate
+description: Compare saved eval reports and block critical regressions without model calls.
+inputs:
+  baseline:
+    description: Baseline JSON path relative to the caller workspace
+    required: true
+  candidate:
+    description: Candidate JSON path relative to the caller workspace
+    required: true
+  format:
+    description: observatory or promptfoo
+    default: observatory
+  artifact-name:
+    description: Unique report artifact name for this workflow run
+    default: observatory-report
+outputs:
+  exit-code:
+    description: "0 passed, 1 blocked, 2 invalid or I/O error"
+    value: ${{ steps.compare.outputs.code }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - id: compare
+      shell: bash
+      env:
+        BASELINE: ${{ inputs.baseline }}
+        CANDIDATE: ${{ inputs.candidate }}
+        FORMAT: ${{ inputs.format }}
+      run: |
+        report_dir="$(mktemp -d "$RUNNER_TEMP/observatory.XXXXXX")"
+        echo "report=$report_dir/report.html" >> "$GITHUB_OUTPUT"
+        code=0
+        python -I "$GITHUB_ACTION_PATH/observatory/release_gate.py" --baseline "$BASELINE" --candidate "$CANDIDATE" --format "$FORMAT" --html "$report_dir/report.html" || code=$?
+        echo "code=$code" >> "$GITHUB_OUTPUT"
+        exit "$code"
+    - uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() && steps.compare.outputs.report != '' }}
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.compare.outputs.report }}
+        if-no-files-found: error

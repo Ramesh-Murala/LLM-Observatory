@@ -1,0 +1,17 @@
+{
+  "schema_version": "1",
+  "cases": [
+    {
+      "id": "citation-source",
+      "critical": true,
+      "score": 0,
+      "passed": false
+    },
+    {
+      "id": "answer-style",
+      "critical": false,
+      "score": 1,
+      "passed": true
+    }
+  ]
+}

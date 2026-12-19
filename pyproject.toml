@@ -19,6 +19,7 @@ postgres = ["psycopg[binary]>=3.2,<4"]
 
 [project.scripts]
 observatory = "observatory.cli:main"
+observatory-check = "observatory.release_gate:main"
 
 [tool.setuptools.packages.find]
 include = ["observatory*"]
