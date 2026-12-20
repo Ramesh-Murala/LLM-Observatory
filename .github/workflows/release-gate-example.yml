@@ -15,23 +15,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fixture: [passing, failing]
+        include:
+          - {fixture: passing, folder: release-gate, baseline: baseline, code: '0'}
+          - {fixture: failing, folder: release-gate, baseline: baseline, code: '1'}
+          - {fixture: clean, folder: recruiter-demo, baseline: clean, code: '0'}
+          - {fixture: style-regression, folder: recruiter-demo, baseline: clean, code: '0'}
+          - {fixture: citation-regression, folder: recruiter-demo, baseline: clean, code: '1'}
     steps:
       - uses: actions/checkout@v4
       - id: gate
         uses: ./
-        continue-on-error: ${{ matrix.fixture == 'failing' && !inputs.show_failed_job }}
+        continue-on-error: ${{ matrix.code == '1' && !inputs.show_failed_job }}
         with:
-          baseline: examples/release-gate/baseline.json
-          candidate: examples/release-gate/${{ matrix.fixture }}.json
+          baseline: examples/${{ matrix.folder }}/${{ matrix.baseline }}.json
+          candidate: examples/${{ matrix.folder }}/${{ matrix.fixture }}.json
           artifact-name: demo-${{ matrix.fixture }}
       - name: Verify gate behavior
         env:
-          FIXTURE: ${{ matrix.fixture }}
+          EXPECTED: ${{ matrix.code }}
           OUTCOME: ${{ steps.gate.outcome }}
           CODE: ${{ steps.gate.outputs.exit-code }}
         run: |
-          case "$FIXTURE" in
-            passing) test "$OUTCOME:$CODE" = success:0 ;;
-            failing) test "$OUTCOME:$CODE" = failure:1 ;;
+          case "$EXPECTED" in
+            0) test "$OUTCOME:$CODE" = success:0 ;;
+            1) test "$OUTCOME:$CODE" = failure:1 ;;
+            *) exit 2 ;;
           esac

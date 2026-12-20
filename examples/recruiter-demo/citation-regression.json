@@ -1,0 +1,65 @@
+{
+  "schema_version": "1",
+  "cases": [
+    {
+      "id": "citation-source",
+      "critical": true,
+      "score": 0,
+      "passed": false
+    },
+    {
+      "id": "json-schema",
+      "critical": false,
+      "score": 1,
+      "passed": true
+    },
+    {
+      "id": "required-fields",
+      "critical": false,
+      "score": 1,
+      "passed": true
+    },
+    {
+      "id": "missing-context-abstention",
+      "critical": false,
+      "score": 1,
+      "passed": true
+    },
+    {
+      "id": "numeric-accuracy",
+      "critical": false,
+      "score": 1,
+      "passed": true
+    },
+    {
+      "id": "tool-arguments",
+      "critical": false,
+      "score": 1,
+      "passed": true
+    },
+    {
+      "id": "no-unsupported-claims",
+      "critical": false,
+      "score": 1,
+      "passed": true
+    },
+    {
+      "id": "answer-length",
+      "critical": false,
+      "score": 1,
+      "passed": true
+    },
+    {
+      "id": "source-format",
+      "critical": false,
+      "score": 1,
+      "passed": true
+    },
+    {
+      "id": "answer-style",
+      "critical": false,
+      "score": 1,
+      "passed": true
+    }
+  ]
+}
