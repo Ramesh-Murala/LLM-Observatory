@@ -16,6 +16,30 @@ A local-first workspace for LLM evaluation, response tracing, and release decisi
 
 </div>
 
+## 60-second release demo
+
+**A clean candidate passes at 100%. Two candidates score 90%, but only the critical regression is blocked.**
+
+| Candidate | Fixture score | Release decision |
+| --- | ---: | --- |
+| All ten checks pass | 100% | **Pass** · exit 0 |
+| Only the noncritical writing style check fails | 90% | **Pass** · exit 0 |
+| Only the critical source citation check fails | 90% | **Blocked** · exit 1 |
+
+The gate checks which test failed, not just the average. These are ten synthetic, saved test results.
+The release gate runs for real; the percentages do not measure a live model.
+
+From the repository root (Python 3.11+, no install or API key required):
+
+```sh
+# Change clean to style-regression or citation-regression to reproduce the other rows.
+python observatory/release_gate.py --baseline examples/recruiter-demo/clean.json --candidate examples/recruiter-demo/clean.json --html reports/recruiter-demo.html
+```
+
+Open `reports/recruiter-demo.html` to see the case-by-case result.
+[Compare the GitHub Actions runs](https://github.com/Ramesh-Murala/LLM-Observatory/actions/workflows/release-gate-example.yml).
+
+
 ![Observatory dashboard showing a blocked candidate](docs/assets/dashboard.jpg)
 
 ## Why this exists
