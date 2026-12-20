@@ -32,7 +32,7 @@ The release gate runs for real; the percentages do not measure a live model.
 From the repository root (Python 3.11+, no install or API key required):
 
 ```sh
-# Change clean to style-regression or citation-regression to reproduce the other rows.
+# Change only the --candidate file to style-regression.json or citation-regression.json.
 python observatory/release_gate.py --baseline examples/recruiter-demo/clean.json --candidate examples/recruiter-demo/clean.json --html reports/recruiter-demo.html
 ```
 
