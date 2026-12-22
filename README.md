@@ -170,6 +170,10 @@ The included GitHub workflow validates the fixture pipeline on pushes and pull r
 **not** silently call a paid model or establish the quality of a deployed service. Connect your
 provider and representative dataset explicitly before treating this as a model release check.
 
+## ADK evaluation coverage
+
+A model's quality score is not a coverage check. `observatory-adk-check` checks saved Google ADK `final_response_match_v2` results against an independently planned invocation count. If the judge rates one response valid and cannot score the other, a 100% upstream score still blocks release. See [the offline reproduction and integration guide](docs/adk-integrity.md).
+
 ## Bring your own provider
 
 The browser runs fixtures only. Remote evaluations require an explicit CLI flag and environment

@@ -13,6 +13,18 @@ jobs:
       - run: pip install -c constraints.txt -e '.[dev]'
       - run: ruff check .
       - run: pytest -q
+      - name: Verify ADK evaluation coverage gate
+        shell: bash
+        run: |
+          observatory-adk-check examples/adk-integrity/complete-pass.json --expected-count 2 --threshold .8
+          set +e
+          observatory-adk-check examples/adk-integrity/quality-fail.json --expected-count 2 --threshold .8
+          quality=$?
+          observatory-adk-check examples/adk-integrity/judge-failure.json --expected-count 2 --threshold .8
+          coverage=$?
+          set -e
+          test "$quality" -eq 1
+          test "$coverage" -eq 1
       - name: Require stable fixture to meet release policy
         run: observatory gate --scenario stable --output reports/stable.json
       - name: Verify that a known regression blocks release
