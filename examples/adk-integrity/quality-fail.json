@@ -1,0 +1,14 @@
+{
+  "overall_score": 0.5,
+  "overall_eval_status": 2,
+  "per_invocation_results": [
+    {
+      "score": 1,
+      "eval_status": 1
+    },
+    {
+      "score": 0,
+      "eval_status": 2
+    }
+  ]
+}
